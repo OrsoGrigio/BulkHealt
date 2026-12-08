@@ -45,13 +45,15 @@ class OwnKeyReturnTest {
 
     @Before
     fun setUp() {
+        // Fork: hosted AI is switched off in ForkConfig, so these upstream tests are skipped.
+        org.junit.Assume.assumeTrue(com.apoorvdarshan.calorietracker.ForkConfig.HOSTED_SERVICES)
         server.start()
         connect()
     }
 
     @After
     fun tearDown() {
-        server.shutdown()
+        if (com.apoorvdarshan.calorietracker.ForkConfig.HOSTED_SERVICES) server.shutdown()
     }
 
     /** The store, client and gate wired the way the app container wires them. */

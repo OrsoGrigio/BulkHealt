@@ -33,6 +33,7 @@ class FudAIRoutesTest {
 
     @Test
     fun hiddenTabsLeaveHomeAndSettingsInTheBar() {
+        org.junit.Assume.assumeTrue(com.apoorvdarshan.calorietracker.ForkConfig.WORKOUTS) // Fork: Workouts tab is switched off
         assertEquals(FudAIRoutes.bottomTabs, FudAIRoutes.visibleBottomTabs(emptySet()))
         assertEquals(
             listOf(FudAIRoutes.HOME, FudAIRoutes.PROGRESS, FudAIRoutes.SETTINGS),
@@ -59,6 +60,7 @@ class FudAIRoutesTest {
 
     @Test
     fun hiddenTabStorageMatchesTheTabRoutes() {
+        org.junit.Assume.assumeTrue(com.apoorvdarshan.calorietracker.ForkConfig.WORKOUTS) // Fork: Workouts tab is switched off
         assertEquals(
             listOf(FudAIRoutes.PROGRESS, FudAIRoutes.COACH, FudAIRoutes.WORKOUTS),
             TabBarSettings.Hideable
@@ -71,6 +73,7 @@ class FudAIRoutesTest {
 
     @Test
     fun hidingOneTabKeepsTheOtherStoredTabs() {
+        org.junit.Assume.assumeTrue(com.apoorvdarshan.calorietracker.ForkConfig.WORKOUTS) // Fork: Workouts tab is switched off
         // Coach was hidden by a restore after Settings loaded "": hiding Workouts must keep it.
         assertEquals("coach,workouts", TabBarSettings.withTabHidden("coach", FudAIRoutes.WORKOUTS, hidden = true))
         assertEquals("coach", TabBarSettings.withTabHidden("coach,workouts", FudAIRoutes.WORKOUTS, hidden = false))

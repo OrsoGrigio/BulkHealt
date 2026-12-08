@@ -11,12 +11,18 @@ class SettingsCategoryTest {
     fun hubKeepsEveryFocusedCategory() {
         assertEquals(16, SettingsCategory.entries.size)
         assertEquals(16, SettingsCategory.entries.map { it.titleRes }.toSet().size)
-        assertEquals(11, SettingsCategory.preferenceEntries.size)
+        assertEquals(11, SettingsCategory.entries.count { it.aboutCategory == null })
+        // Fork: pages for upstream-only services are not listed.
+        assertEquals(
+            SettingsCategory.entries.filter { it.aboutCategory == null && it.shownInFork },
+            SettingsCategory.preferenceEntries
+        )
         // Tracking and notifications are one category (#432).
         assertTrue(SettingsCategory.TRACKING_NOTIFICATIONS in SettingsCategory.preferenceEntries)
         assertTrue(SettingsCategory.entries.none { it.name == "NOTIFICATIONS" || it.name == "TRACKING_REMINDERS" })
         assertEquals(
-            listOf(SettingsCategory.APP_UPDATES, SettingsCategory.SUPPORT, SettingsCategory.HELP_FEEDBACK, SettingsCategory.COMMUNITY, SettingsCategory.LEGAL),
+            listOf(SettingsCategory.APP_UPDATES, SettingsCategory.SUPPORT, SettingsCategory.HELP_FEEDBACK, SettingsCategory.COMMUNITY, SettingsCategory.LEGAL)
+                .filter { it.shownInFork },
             SettingsCategory.appInfoEntries
         )
         assertEquals(5, SettingsCategory.entries.mapNotNull { it.aboutCategory }.size)
