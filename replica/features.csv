@@ -1,0 +1,69 @@
+feature,area,priority,original,clone,notes
+Profilo iniziale (sesso età altezza peso attività),onboarding,must,yes,no,tutte e quattro
+Calcolo kcal e macro dall'obiettivo,onboarding,must,yes,no,formula Mifflin-St Jeor + modificabile a mano
+Obiettivo perdere/mantenere/aumentare con ritmo,onboarding,must,yes,no,
+Usare l'app senza registrazione,onboarding,must,yes,no,YAZIO lo dichiara; account solo per backup
+Diario del giorno con kcal rimanenti,diario,must,yes,no,core loop
+Pasti divisi in colazione pranzo cena spuntini,diario,must,yes,no,
+Navigare tra i giorni,diario,must,yes,no,
+Modificare e cancellare una voce con annulla,diario,must,yes,no,
+Totale kcal per pasto sempre visibile,diario,must,yes,no,MFP l'ha nascosto e le recensioni si lamentano
+Foto del pasto con riconoscimento AI,inserimento,must,yes,no,a pagamento in tutte e quattro: è il motivo dell'app
+Correggere grammi e voci dopo la foto,inserimento,must,yes,no,la stima delle porzioni è il punto debole dell'AI
+Scanner codice a barre,inserimento,must,yes,no,Premium su MFP; gratis qui
+Prodotto non trovato: crearlo dal barcode,inserimento,must,yes,no,
+Ricerca alimenti per nome in italiano,inserimento,must,yes,no,Open Food Facts + USDA + CREA
+Recenti e preferiti,inserimento,must,yes,no,
+Dettaglio alimento con porzioni e unità,inserimento,must,yes,no,
+Alimento personale con valori inseriti a mano,inserimento,must,yes,no,BitePal l'ha tolto e le recensioni lo chiedono
+Macro proteine carboidrati grassi in g e %,nutrienti,must,yes,no,
+Registro del peso con grafico,progressi,must,yes,no,
+Leggere da Health Connect le calorie attive di bulkprogram,health connect,must,yes,no,bulkprogram scrive già ActiveCaloriesBurned
+Scrivere i pasti su Health Connect (NutritionRecord),health connect,must,yes,no,YAZIO lo mette in Pro
+Inserimento con voce o testo libero,inserimento,should,yes,no,MFP e BitePal a pagamento
+Copia pasto da ieri / ripeti pasto,inserimento,should,yes,no,
+Pasti salvati e ricette da ingredienti,inserimento,should,yes,no,
+Più piatti in una sola foto,inserimento,should,yes,no,
+Livello di confidenza dell'AI su ogni voce,inserimento,should,no,no,nessuna delle quattro lo mostra: possibile vantaggio
+Contatore acqua,abitudini,should,yes,no,
+Promemoria pasti,abitudini,should,yes,no,
+Leggere il peso da Health Connect (bilancia),health connect,should,yes,no,
+Bilancio giorno: mangiate - bruciate,progressi,should,yes,no,
+Medie settimanali e aderenza,progressi,should,yes,no,
+Fibre zuccheri sale,nutrienti,should,yes,no,
+Esporta dati CSV,dati,should,yes,no,MFP Premium
+Backup e ripristino,dati,should,yes,no,come bulkprogram: Drive appDataFolder o account
+Funziona offline (tranne foto e voce),dati,should,yes,no,
+Micronutrienti (vitamine minerali),nutrienti,could,yes,no,YAZIO e Foodvisor Premium
+Obiettivi kcal diversi per giorno della settimana,obiettivi,could,yes,no,
+Digiuno intermittente,abitudini,could,yes,no,YAZIO MFP BitePal
+Widget home Android,abitudini,could,yes,no,richiesto nelle recensioni BitePal
+Obiettivi macro per pasto,obiettivi,could,yes,no,MFP
+Valutazione qualità alimento,nutrienti,could,yes,no,YAZIO "food ratings"
+Wear OS,dispositivi,could,yes,no,MFP
+Lista della spesa,ricette,could,yes,no,YAZIO
+Tema chiaro/scuro coerente con bulkprogram,design,could,no,no,
+Ricette editoriali (3500+),ricette,skip,yes,skip,contenuto loro
+Community e forum,social,skip,yes,skip,è la rete di utenti
+Gamification (seme forzieri diamanti mascotte),motivazione,skip,yes,skip,loro marchio e motivo di abbandono nelle recensioni
+Piani dietetici e coach,coaching,skip,yes,skip,rischio regolatorio
+Allenamenti dentro l'app calorie,fitness,skip,yes,skip,li fa già bulkprogram
+Database alimenti proprietario degli originali,dati,skip,yes,skip,si usano Open Food Facts USDA CREA
+Modello AI proprietario,ai,skip,yes,skip,si usa un modello di visione via API
+Integrazioni con 50+ app partner,integrazioni,skip,yes,skip,accordi commerciali; Health Connect copre Android
+Elenco cibi che non piacciono (evitati),profilo alimentare,must,no,no,richiesta utente; nessuna delle 4 app lo fa davvero
+Allergie e intolleranze escluse sempre con avviso,profilo alimentare,must,no,no,non garantire mai "adatto agli allergici"
+Obiettivo tonificare/ricomposizione oltre perdere/mantenere/aumentare,obiettivi,should,no,no,
+Ricettario personale,ricette,must,no,no,
+Importa ricetta da condivisione (link/testo/screenshot),ricette,must,no,no,share intent Android; AI estrae ingredienti e dosi
+Importa ricetta da sito con schema.org Recipe,ricette,should,no,no,
+Importa ricetta dall'audio/video del reel,ricette,could,no,no,zona grigia termini Meta: decidere prima della pubblicazione
+Calorie e macro calcolate per porzione della ricetta,ricette,must,no,no,
+Registra una ricetta nel diario con un tocco,ricette,must,no,no,chiude il cerchio ricetta -> diario
+Dispensa: ingredienti a lunga conservazione,dispensa,must,no,no,
+Foto del frigo per riconoscere gli ingredienti,dispensa,should,no,no,
+Cosa cucino stasera: ricette fattibili con quello che ho,dispensa,must,no,no,
+Corrispondenza con tolleranza e sostituzioni,dispensa,should,no,no,
+Filtro ricette per calorie rimaste nel giorno,dispensa,should,no,no,
+Proposte pasti equilibrati per obiettivo,piano pasti,should,no,no,fase 4
+Piano settimanale e lista della spesa,piano pasti,could,no,no,fase 4
