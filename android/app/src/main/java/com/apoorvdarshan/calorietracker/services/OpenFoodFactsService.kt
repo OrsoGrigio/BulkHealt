@@ -140,7 +140,7 @@ object OpenFoodFactsService {
     }
 
     private val userAgent: String
-        get() = "FudAI/${BuildConfig.VERSION_NAME} (https://fud-ai.app)"
+        get() = "BulkHealt/${BuildConfig.VERSION_NAME} (Android)"
 
     private fun analysis(product: JsonObject, barcode: String): FoodAnalysis {
         val nutriments = product["nutriments"] as? JsonObject

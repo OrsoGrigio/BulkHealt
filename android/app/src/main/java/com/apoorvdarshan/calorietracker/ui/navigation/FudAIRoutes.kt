@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.navigation
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import com.apoorvdarshan.calorietracker.models.TabBarSettings
 
 object FudAIRoutes {
@@ -27,7 +28,8 @@ object FudAIRoutes {
 
     /** Whether [route] is a tab the user hid. Home and Settings are never hidden. */
     fun isHiddenTab(route: String?, hidden: Set<String>): Boolean =
-        selectedBottomTab(route) in TabBarSettings.Hideable && selectedBottomTab(route) in hidden
+        (!ForkConfig.WORKOUTS && selectedBottomTab(route) == WORKOUTS) ||
+            (selectedBottomTab(route) in TabBarSettings.Hideable && selectedBottomTab(route) in hidden)
 
     /** The bottom-bar tabs left after the user's hidden ones. */
     fun visibleBottomTabs(hidden: Set<String>): List<String> =

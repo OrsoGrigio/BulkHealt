@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.hosted
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import com.apoorvdarshan.calorietracker.services.SecureHttpClient
 import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.AiErrorKind
@@ -135,6 +136,8 @@ class HostedAiClient(
         execute(applyQuota = true) { builder(path).post(payload.toRequestBody(JSON_MEDIA)).build() }
 
     private fun builder(path: String): Request.Builder {
+        // Fork: the Hosted AI Worker belongs to the upstream author.
+        if (!ForkConfig.HOSTED_SERVICES) throw AiError.Hosted(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, "hosted_disabled")
         val id = userId()?.takeIf { it.isNotBlank() }
             // Billing unavailable (no SDK key): there can be no verified plan.
             ?: throw AiError.Hosted(AiErrorKind.HOSTED_SUBSCRIPTION_REQUIRED, "billing_unavailable")

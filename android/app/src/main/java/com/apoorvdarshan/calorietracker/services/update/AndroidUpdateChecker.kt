@@ -29,7 +29,7 @@ sealed class AndroidUpdateState {
 }
 
 object AndroidUpdateChecker {
-    const val RELEASE_PACKAGE_NAME = "com.apoorvdarshan.calorietracker"
+    const val RELEASE_PACKAGE_NAME = "dev.orsogrigio.bulkhealt" // Fork: our own Play listing, not the upstream app
     const val ACTION_OPEN_PLAY_STORE =
         "com.apoorvdarshan.calorietracker.action.OPEN_PLAY_STORE"
     const val PLAY_STORE_WEB_URL =

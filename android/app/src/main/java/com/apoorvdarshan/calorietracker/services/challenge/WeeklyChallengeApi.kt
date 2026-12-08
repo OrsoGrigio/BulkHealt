@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.challenge
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import com.apoorvdarshan.calorietracker.services.SecureHttpClient
 import com.apoorvdarshan.calorietracker.models.ChallengePeriod
 import com.apoorvdarshan.calorietracker.models.ChallengePeriodScore
@@ -236,6 +237,8 @@ internal class WeeklyChallengeApi(
         request: Request,
         serializer: DeserializationStrategy<T>
     ): T = withContext(Dispatchers.IO) {
+        // Fork: the Weekly Challenge server belongs to the upstream author.
+        if (!ForkConfig.WEEKLY_CHALLENGE) throw WeeklyChallengeNetworkException(IOException("Weekly Challenge is disabled in this build"))
         val response = try {
             client.newCall(request).execute()
         } catch (error: IOException) {

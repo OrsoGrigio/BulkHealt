@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -97,25 +98,31 @@ object MealShare {
     /** Fire the system share sheet with a readable summary + the fudai://add-meal link. */
     suspend fun share(context: Context, entries: List<FoodEntry>, style: MealShareLinkStyle) {
         if (entries.isEmpty()) return
-        val shareLink = preferredLink(entries, style)
+        // Fork: the links point at the upstream author's site, so only the readable summary is shared.
+        val text = if (ForkConfig.MEAL_SHARE_LINKS) shareText(entries, preferredLink(entries, style)) else summaryText(entries)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, shareText(entries, shareLink))
+            putExtra(Intent.EXTRA_TEXT, text)
         }
         context.startActivity(Intent.createChooser(send, "Share meal"))
     }
 
     /** Human-readable summary plus the import link — the text put on the share sheet. */
     fun shareText(entries: List<FoodEntry>, shareLink: String = link(entries)): String {
-        val lines = entries.map { e ->
-            val macros = "${e.protein.roundToInt()}P · ${e.carbs.roundToInt()}C · ${e.fat.roundToInt()}F"
-            val prefix = e.emoji?.let { "$it " } ?: ""
-            "$prefix${e.name} — ${e.calories} kcal · $macros"
-        }.toMutableList()
+        val lines = summaryLines(entries).toMutableList()
         lines.add("")
         lines.add("Open in Fud AI to add:")
         lines.add(shareLink)
         return lines.joinToString("\n")
+    }
+
+    /** One line per entry: name, calories and macros, with no link. */
+    fun summaryText(entries: List<FoodEntry>): String = summaryLines(entries).joinToString("\n")
+
+    private fun summaryLines(entries: List<FoodEntry>): List<String> = entries.map { e ->
+        val macros = "${e.protein.roundToInt()}P · ${e.carbs.roundToInt()}C · ${e.fat.roundToInt()}F"
+        val prefix = e.emoji?.let { "$it " } ?: ""
+        "$prefix${e.name} — ${e.calories} kcal · $macros"
     }
 
     private fun mealJson(e: FoodEntry): JSONObject {
@@ -192,6 +199,7 @@ object MealShare {
 
     /** True for both the custom scheme and the https App Link that carry a shared meal. */
     fun handles(uri: Uri): Boolean {
+        if (!ForkConfig.MEAL_SHARE_LINKS) return false
         if (uri.scheme == SCHEME && uri.host == HOST) return true
         return uri.scheme == "https" &&
             (uri.host == WEB_HOST || uri.host == "fud-ai.app") &&

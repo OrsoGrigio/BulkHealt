@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import android.text.format.DateUtils
 import androidx.compose.animation.core.Spring
@@ -197,12 +198,13 @@ enum class TimeRange(@StringRes val labelRes: Int, val days: Int) {
 @Composable
 fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = false) {
     var destination by rememberSaveable {
-        mutableStateOf(if (showChallengesInitially) ProgressDestination.WEEKLY_CHALLENGE else ProgressDestination.MY_PROGRESS)
+        mutableStateOf(if (showChallengesInitially && ForkConfig.WEEKLY_CHALLENGE) ProgressDestination.WEEKLY_CHALLENGE else ProgressDestination.MY_PROGRESS)
     }
     val requestedScreen by container.navigator.requestedNestedScreen.collectAsState()
     LaunchedEffect(requestedScreen) {
         val requested = when (requestedScreen) {
-            FudAIRoutes.WEEKLY_CHALLENGE -> ProgressDestination.WEEKLY_CHALLENGE
+            FudAIRoutes.WEEKLY_CHALLENGE ->
+                if (ForkConfig.WEEKLY_CHALLENGE) ProgressDestination.WEEKLY_CHALLENGE else ProgressDestination.MY_PROGRESS
             FudAIRoutes.PROGRESS -> ProgressDestination.MY_PROGRESS
             else -> return@LaunchedEffect
         }
@@ -215,16 +217,20 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
     }
     val destinationState = rememberSaveableStateHolder()
     Column(Modifier.fillMaxSize()) {
-        ProgressDestinationSelector(
-            selected = destination,
-            onSelect = { destination = it },
-            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)
-        )
+        // Fork: with the Weekly Challenge off there is only one destination, so no selector.
+        if (ForkConfig.WEEKLY_CHALLENGE) {
+            ProgressDestinationSelector(
+                selected = destination,
+                onSelect = { destination = it },
+                modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)
+            )
+        }
         Box(Modifier.weight(1f)) {
             destinationState.SaveableStateProvider(destination.name) {
                 when (destination) {
                     ProgressDestination.MY_PROGRESS -> MyProgressContent(container)
-                    ProgressDestination.WEEKLY_CHALLENGE -> WeeklyChallengeScreen(container)
+                    ProgressDestination.WEEKLY_CHALLENGE ->
+                        if (ForkConfig.WEEKLY_CHALLENGE) WeeklyChallengeScreen(container) else MyProgressContent(container)
                 }
             }
         }

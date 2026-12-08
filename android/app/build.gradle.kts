@@ -61,7 +61,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.apoorvdarshan.calorietracker"
+        // Fork: our own id (provisional until the first Play upload, when it becomes permanent).
+        // The Kotlin namespace stays com.apoorvdarshan.calorietracker so upstream code still merges.
+        applicationId = "dev.orsogrigio.bulkhealt"
         minSdk = 26
         targetSdk = 36
         versionCode = 55
@@ -111,7 +113,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             // Literal placeholder so locale app_name strings can't override the label.
-            manifestPlaceholders["launcherAppName"] = "Fud AI Debug"
+            manifestPlaceholders["launcherAppName"] = "BulkHealt Debug"
             buildConfigField("String", "WORKOUT_VECTORS_BASE_URL", "\"$debugWorkoutVectorsBaseUrl\"")
             // .debug packages are unknown to Google Play, so debug builds use a
             // RevenueCat Test Store key (never shipped: the SDK crashes on purpose
@@ -122,7 +124,7 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".debug2"
             versionNameSuffix = "-debug2"
-            manifestPlaceholders["launcherAppName"] = "Fud AI Debug 2"
+            manifestPlaceholders["launcherAppName"] = "BulkHealt Debug 2"
             buildConfigField("String", "WORKOUT_VECTORS_BASE_URL", "\"$debugWorkoutVectorsBaseUrl\"")
             buildConfigField("String", "REVENUECAT_API_KEY", "\"$revenueCatTestStoreApiKey\"")
         }

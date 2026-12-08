@@ -6,7 +6,7 @@ import java.time.Instant
 import kotlin.math.roundToInt
 
 /** Application id shared by Fud AI's release build and its `.debug` / `.debug2` variants. */
-internal const val FUD_AI_APPLICATION_ID = "com.apoorvdarshan.calorietracker"
+internal const val FUD_AI_APPLICATION_ID = "dev.orsogrigio.bulkhealt" // Fork: this app's release applicationId
 
 /** Every package name a Fud AI build writes Health Connect records under. */
 internal val FUD_AI_HEALTH_PACKAGES: Set<String> = setOf(

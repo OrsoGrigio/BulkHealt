@@ -188,7 +188,9 @@ open class FudAIApp : Application() {
             container.prefs.removeRetiredOfflineVoicePreferences()
         }
         appScope.launch { container.foodRepository.pruneOrphanedImages() }
-        appScope.launch { container.weeklyChallengeRepository.retryPendingRemoteDeletion() }
+        if (ForkConfig.WEEKLY_CHALLENGE) {
+            appScope.launch { container.weeklyChallengeRepository.retryPendingRemoteDeletion() }
+        }
         container.prefs.mealSchedule
             .onEach { CurrentMealSchedule.value = it }
             .launchIn(appScope)

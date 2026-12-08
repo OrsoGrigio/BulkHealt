@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.hosted
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import android.app.Activity
 import android.app.Application
 import android.util.Log
@@ -154,7 +155,7 @@ class BillingManager(
     private val scope: CoroutineScope,
     private val quota: HostedQuotaStore
 ) {
-    val isAvailable: Boolean get() = Purchases.isConfigured
+    val isAvailable: Boolean get() = ForkConfig.HOSTED_SERVICES && Purchases.isConfigured
 
     private val _entitlement = MutableStateFlow(HostedEntitlement())
     val entitlement: StateFlow<HostedEntitlement> = _entitlement.asStateFlow()
@@ -341,7 +342,8 @@ class BillingManager(
         /** Configure once, before anything reads [Purchases.sharedInstance]. Empty key = billing off. */
         fun configure(app: Application) {
             val key = BuildConfig.REVENUECAT_API_KEY
-            if (key.isBlank() || Purchases.isConfigured) return
+            // Fork: no plans are sold, so RevenueCat is never started.
+            if (!ForkConfig.HOSTED_SERVICES || key.isBlank() || Purchases.isConfigured) return
             Purchases.logLevel = LogLevel.WARN
             Purchases.configure(PurchasesConfiguration.Builder(app, key).build())
         }

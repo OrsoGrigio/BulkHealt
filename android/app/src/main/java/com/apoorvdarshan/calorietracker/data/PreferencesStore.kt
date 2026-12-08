@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
 
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
@@ -353,8 +354,14 @@ class PreferencesStore(
     suspend fun setHasSeenHostedUpsellPrompt(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V9] = v } }
 
     // -- AI access mode (BYOK vs Hosted Plus/Pro) -----------------------------
-    val aiAccessMode: Flow<AiAccessMode> = ds.data.map { AiAccessMode.fromStorage(it[Keys.AI_ACCESS_MODE]) }
-    suspend fun setAiAccessMode(mode: AiAccessMode) { ds.edit { it[Keys.AI_ACCESS_MODE] = mode.storageValue } }
+    // Fork: Hosted AI runs on the upstream author's servers, so only Bring Your Own Key is offered.
+    val aiAccessMode: Flow<AiAccessMode> = ds.data.map {
+        if (!ForkConfig.HOSTED_SERVICES) AiAccessMode.BYOK else AiAccessMode.fromStorage(it[Keys.AI_ACCESS_MODE])
+    }
+    suspend fun setAiAccessMode(mode: AiAccessMode) {
+        if (!ForkConfig.HOSTED_SERVICES && mode == AiAccessMode.HOSTED) return
+        ds.edit { it[Keys.AI_ACCESS_MODE] = mode.storageValue }
+    }
 
     /** A plan purchase is waiting on Google Play; switch to Hosted once the plan is active. */
     val pendingHostedSwitch: Flow<Boolean> = ds.data.map { it[Keys.PENDING_HOSTED_SWITCH] ?: false }

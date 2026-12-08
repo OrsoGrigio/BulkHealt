@@ -1,12 +1,15 @@
 package com.apoorvdarshan.calorietracker.models
 
+import com.apoorvdarshan.calorietracker.ForkConfig
+
 /**
  * Tabs the user can hide from the bottom bar. Home and Settings are always shown.
  * Values are the tab routes, stored comma-separated ("coach,workouts"), the same format iOS uses.
  */
 object TabBarSettings {
     const val STORAGE_KEY = "hiddenTabs"
-    val Hideable = listOf("progress", "coach", "workouts")
+    // Fork: no Workouts tab (bulkprogram logs training), so it has no switch either.
+    val Hideable = if (ForkConfig.WORKOUTS) listOf("progress", "coach", "workouts") else listOf("progress", "coach")
 
     /** Unknown values (including Home and Settings) are ignored, so a missing key shows every tab. */
     fun decode(raw: String?): Set<String> =

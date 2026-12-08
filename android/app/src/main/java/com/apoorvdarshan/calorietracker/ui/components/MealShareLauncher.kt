@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import com.apoorvdarshan.calorietracker.ForkConfig
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,7 +66,9 @@ fun rememberMealSharer(container: AppContainer): (List<FoodEntry>) -> Unit {
         { entries ->
             if (entries.isNotEmpty()) scope.launch {
                 val style = container.prefs.mealShareLinkStyle.first()
-                if (style == null) pending = entries else MealShare.share(context, entries, style)
+                // Fork: no links, so there is no link style to choose.
+                if (style == null && ForkConfig.MEAL_SHARE_LINKS) pending = entries
+                else MealShare.share(context, entries, style ?: MealShareLinkStyle.Default)
             }
         }
     }

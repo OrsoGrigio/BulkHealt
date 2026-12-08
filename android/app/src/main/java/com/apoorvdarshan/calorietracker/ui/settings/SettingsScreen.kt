@@ -1,4 +1,5 @@
 package com.apoorvdarshan.calorietracker.ui.settings
+import com.apoorvdarshan.calorietracker.ForkConfig
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -344,6 +345,19 @@ internal enum class SettingsCategory(
         AboutSettingsCategory.LEGAL
     );
 
+    /**
+     * Fork: pages for the upstream author's services, tip jar and community are not listed.
+     * Hosted AI plans, Workouts, tips (Support), Discord/LinkedIn (Community) and the
+     * upstream issue tracker (Help & Feedback) all point at Fud AI, not at this app.
+     */
+    val shownInFork: Boolean
+        get() = when (this) {
+            AI_ACCESS -> ForkConfig.HOSTED_SERVICES
+            WORKOUT -> ForkConfig.WORKOUTS
+            SUPPORT, COMMUNITY, HELP_FEEDBACK -> false
+            else -> true
+        }
+
     /** Whether the page shows values from [SettingsViewModel]'s stored-settings snapshot. */
     val readsSettingsSnapshot: Boolean
         get() = aboutCategory == null && this != VOICE_ASSISTANT && this != AI_ACCESS
@@ -369,8 +383,8 @@ internal enum class SettingsCategory(
         }
 
     companion object {
-        val preferenceEntries = entries.filter { it.aboutCategory == null }
-        val appInfoEntries = entries.filter { it.aboutCategory != null }
+        val preferenceEntries = entries.filter { it.aboutCategory == null && it.shownInFork }
+        val appInfoEntries = entries.filter { it.aboutCategory != null && it.shownInFork }
 
         /** Where the voice assistant's settings section opens; About lands on App Updates. */
         fun forVoiceSection(section: VoiceSettingsSection): SettingsCategory = when (section) {
