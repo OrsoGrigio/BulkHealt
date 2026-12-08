@@ -183,7 +183,7 @@ class OpenFoodFactsServiceTest {
             request.url.queryParameter("fields")
         )
         assertEquals(
-            "FudAI/${BuildConfig.VERSION_NAME} (https://fud-ai.app)",
+            "BulkHealt/${BuildConfig.VERSION_NAME} (Android)",
             request.header("User-Agent")
         )
     }

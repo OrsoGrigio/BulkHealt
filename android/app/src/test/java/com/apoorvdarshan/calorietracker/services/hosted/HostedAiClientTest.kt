@@ -39,6 +39,8 @@ class HostedAiClientTest {
 
     @Before
     fun setUp() {
+        // Fork: hosted AI is switched off in ForkConfig, so these upstream tests are skipped.
+        org.junit.Assume.assumeTrue(com.apoorvdarshan.calorietracker.ForkConfig.HOSTED_SERVICES)
         server.start()
         quota = HostedQuotaStore(MemoryPersistence(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) {
             client.fetchQuota(it)
@@ -54,7 +56,7 @@ class HostedAiClientTest {
 
     @After
     fun tearDown() {
-        server.shutdown()
+        if (com.apoorvdarshan.calorietracker.ForkConfig.HOSTED_SERVICES) server.shutdown()
     }
 
     private fun quotaHeaders(response: MockResponse, used: Int = 1, credits: Int = 50) = response

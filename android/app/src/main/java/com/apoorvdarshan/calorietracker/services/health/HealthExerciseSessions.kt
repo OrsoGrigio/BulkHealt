@@ -8,18 +8,20 @@ import kotlin.math.roundToInt
 /** Application id shared by Fud AI's release build and its `.debug` / `.debug2` variants. */
 internal const val FUD_AI_APPLICATION_ID = "dev.orsogrigio.bulkhealt" // Fork: this app's release applicationId
 
-/** Every package name a Fud AI build writes Health Connect records under. */
-internal val FUD_AI_HEALTH_PACKAGES: Set<String> = setOf(
-    FUD_AI_APPLICATION_ID,
-    "$FUD_AI_APPLICATION_ID.debug",
-    "$FUD_AI_APPLICATION_ID.debug2"
-)
+/** Fork: the upstream Fud AI app, which may be installed beside this one and writes the same kinds of records. */
+internal const val UPSTREAM_APPLICATION_ID = "com.apoorvdarshan.calorietracker"
 
-/** True for records any Fud AI build wrote, so they are never imported back as another app's data. */
+private val FUD_AI_FAMILY_IDS = listOf(FUD_AI_APPLICATION_ID, UPSTREAM_APPLICATION_ID)
+
+/** Every package name this app or upstream Fud AI writes Health Connect records under. */
+internal val FUD_AI_HEALTH_PACKAGES: Set<String> = FUD_AI_FAMILY_IDS.flatMapTo(mutableSetOf()) { id ->
+    listOf(id, "$id.debug", "$id.debug2")
+}
+
+/** True for records any build of this app or of upstream Fud AI wrote, so they are never imported as another app's data. */
 internal fun isFudAiHealthOrigin(packageName: String, ownPackage: String = FUD_AI_APPLICATION_ID): Boolean =
     packageName == ownPackage ||
-        packageName == FUD_AI_APPLICATION_ID ||
-        packageName.startsWith("$FUD_AI_APPLICATION_ID.")
+        FUD_AI_FAMILY_IDS.any { packageName == it || packageName.startsWith("$it.") }
 
 /** The fields of an ExerciseSessionRecord the workout import keeps, read from Health Connect. */
 data class HealthExerciseSession(
