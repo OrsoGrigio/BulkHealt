@@ -90,7 +90,9 @@ object LocalModelCatalog {
         licenseName = "Apache-2.0",
         licenseUrl = "https://ai.google.dev/gemma/apache_2",
         sourceUrl = "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/tree/f254b5ba6e36f7d89cc7892e268e9877bc20f0a0",
-        minimumMemoryClassGb = 12,
+        // Fork: 11, not 12. Some 12 GB phones (Galaxy S25 Ultra) reserve enough RAM that the
+        // reported total rounds up to 11 GiB, which hid E4B on the phones it is meant for.
+        minimumMemoryClassGb = 11,
         supportedAbis = setOf("arm64-v8a", "x86_64")
     )
 
