@@ -1,5 +1,7 @@
 -- BulkHealt: database locale (Room su SQLite) per cucina, ricettario e dispensa.
--- Prima migrazione (versione 1). Room genera queste tabelle dalle @Entity in
+-- Versione 1 nel codice (KitchenDatabase): ingredient, recipe, recipe_ingredient, recipe_step,
+-- recipe_cook_log, import_job. Le altre tabelle qui sotto (alias, dislike, tag, dispensa)
+-- arrivano con le migrazioni successive. Schema esatto generato da Room: android/app/schemas/. Room genera queste tabelle dalle @Entity in
 -- com.apoorvdarshan.calorietracker.kitchen.data; questo file è il riferimento leggibile.
 --
 -- Regole valide per tutte le tabelle:
@@ -118,6 +120,7 @@ create table recipe_ingredient (
   position      integer not null,
   raw_text      text not null,                     -- "2 spicchi d'aglio" così come scritto dal creator
   ingredient_id text references ingredient(id) on delete set null,  -- null = non riconosciuto
+  name          text,                               -- nome semplice estratto ("aglio"), finché manca l'abbinamento
   quantity      real check (quantity is null or quantity > 0),
   unit          text check (unit is null or unit in
                   ('g','kg','ml','l','piece','clove','tbsp','tsp','cup','pinch','to_taste')),
@@ -126,7 +129,8 @@ create table recipe_ingredient (
   kcal          integer,                            -- cache per il calcolo per porzione
   protein       real,
   carbs         real,
-  fat           real
+  fat           real,
+  allergens     text not null default '[]'           -- JSON di id CanonicalFoodAllergens per la riga
 );
 create unique index recipe_ingredient_order on recipe_ingredient (recipe_id, position);
 create index recipe_ingredient_ingredient on recipe_ingredient (ingredient_id);

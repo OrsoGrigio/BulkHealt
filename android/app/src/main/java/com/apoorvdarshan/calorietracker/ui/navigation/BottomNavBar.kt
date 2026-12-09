@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material3.Icon
@@ -81,6 +82,7 @@ data class BottomTab(val route: String, val icon: ImageVector, @get:StringRes va
 val BottomTabs = listOf(
     BottomTab(FudAIRoutes.HOME, Icons.Filled.Home, R.string.nav_home),
     BottomTab(FudAIRoutes.PROGRESS, Icons.Filled.BarChart, R.string.nav_progress),
+    BottomTab(FudAIRoutes.KITCHEN, Icons.AutoMirrored.Filled.MenuBook, R.string.kitchen_tab),
     BottomTab(FudAIRoutes.COACH, Icons.Filled.Forum, R.string.nav_coach),
     BottomTab(FudAIRoutes.SETTINGS, Icons.Filled.Settings, R.string.nav_settings),
     BottomTab(FudAIRoutes.WORKOUTS, Icons.Filled.FitnessCenter, R.string.nav_workouts)

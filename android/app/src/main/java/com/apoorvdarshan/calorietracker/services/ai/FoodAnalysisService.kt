@@ -603,6 +603,13 @@ class FoodAnalysisService(
 
     // -- Internal dispatch ------------------------------------------------
 
+    /**
+     * Fork: one JSON answer from the user's selected provider (on-device Gemma or their own key),
+     * for the kitchen features (recipe import). The caller owns the prompt and the parsing.
+     */
+    suspend fun completeJson(prompt: String, images: List<ByteArray> = emptyList()): String =
+        callAi(prompt, images, jsonResponse = true)
+
     private suspend fun callAi(
         prompt: String,
         imageBytes: ByteArray?,

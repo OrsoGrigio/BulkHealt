@@ -497,6 +497,18 @@ class AppContainer(app: FudAIApp) {
     }
 
     val foodAnalysis by lazy { FoodAnalysisService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
+
+    // Fork (BulkHealt): recipe library, share import and (later) pantry, in their own Room database.
+    val kitchenDb by lazy { com.apoorvdarshan.calorietracker.kitchen.data.KitchenDatabase.build(app) }
+    val kitchen by lazy {
+        com.apoorvdarshan.calorietracker.kitchen.KitchenRepository(
+            db = kitchenDb,
+            completeJson = { prompt -> foodAnalysis.completeJson(prompt) },
+            fetchPage = com.apoorvdarshan.calorietracker.kitchen.RecipePageFetcher::fetch,
+            addDiaryEntry = { entry -> foodRepository.addEntry(entry) },
+            enqueueImport = { jobId -> com.apoorvdarshan.calorietracker.kitchen.RecipeImportWorker.enqueue(app, jobId) }
+        )
+    }
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess) }
     val speechService by lazy {
         SpeechService(prefs, keyStore, localWhisper = localWhisper, hosted = hostedAccess, localSpeech = localSpeech)

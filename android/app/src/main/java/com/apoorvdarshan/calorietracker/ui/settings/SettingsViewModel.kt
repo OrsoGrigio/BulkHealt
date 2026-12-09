@@ -1497,6 +1497,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             container.bluetoothScale.resetAfterDeleteAllData()
             container.keyStore.clearAll(preserveWeeklyChallengeToken = !challengeDeleted)
             container.imageStore.clearAll()
+            // Fork: the recipe library and import queue live in their own database.
+            container.kitchen.clearAll()
             onComplete()
         }
     }

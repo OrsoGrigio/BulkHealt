@@ -128,6 +128,21 @@
         <!-- Health Connect opens this privacy-policy entry point on Android 13 and below.
              Without it, the standalone Health Connect app cannot reliably discover Fud AI
              as a permission-capable app. -->
+        <!-- Fork (BulkHealt): "Share" a recipe from Instagram, TikTok, YouTube, a browser or notes. -->
+        <activity
+            android:name=".kitchen.ShareImportActivity"
+            android:exported="true"
+            android:label="@string/kitchen_tab"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.FudAI">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".HealthPermissionsRationaleActivity"
             android:excludeFromRecents="true"

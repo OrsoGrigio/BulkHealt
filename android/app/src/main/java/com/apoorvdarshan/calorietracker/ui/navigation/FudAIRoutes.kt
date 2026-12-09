@@ -19,12 +19,14 @@ object FudAIRoutes {
     const val ALLERGEN_SENSITIVITIES = "settings/allergen-sensitivities"
     const val BLUETOOTH_SCALE = "settings/bluetooth-scale"
     const val WORKOUTS = "workouts"
+    /** Fork (BulkHealt): recipe library. */
+    const val KITCHEN = "kitchen"
     const val WEEKLY_CHALLENGE = "progress/challenges"
     const val EXERCISE_LIBRARY = "workouts/library"
     const val ABOUT = "settings/about"
     const val SUPPORT = "settings/support"
 
-    val bottomTabs = listOf(HOME, PROGRESS, COACH, SETTINGS, WORKOUTS)
+    val bottomTabs = listOf(HOME, PROGRESS, KITCHEN, COACH, SETTINGS, WORKOUTS)
 
     /** Whether [route] is a tab the user hid. Home and Settings are never hidden. */
     fun isHiddenTab(route: String?, hidden: Set<String>): Boolean =

@@ -362,6 +362,9 @@ internal fun FudAINavHost(
                     TabInset { WorkoutsScreen(container = container) }
                 }
                 composable(FudAIRoutes.COACH) { TabInset { CoachScreen(container = container) } }
+                composable(FudAIRoutes.KITCHEN) {
+                    TabInset { com.apoorvdarshan.calorietracker.kitchen.ui.KitchenScreen(container = container) }
+                }
                 composable(FudAIRoutes.SETTINGS) {
                     TabInset {
                         SettingsScreen(
